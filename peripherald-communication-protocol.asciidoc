@@ -1,0 +1,134 @@
+== Basic Concepts
+
+* Companion Processor - Raspberry Pi Zero (W), does the main processing and has the disk
+* Peripheral Processor - Teensy 4.0, handles display and peripheral control
+* Command - An instruction from the Companion Processor (Pi) to the Peripheral Processor to do something with a peripheral
+* Event - Status information or peripheral updates sent from the Peripheral Processor to the Companion Processor
+
+== Functionality supported (thus far, this can be appended)
+
+* Display commands
+** Fill screen
+** Set text color
+** Set text cursor
+** Drawing pixels, rectangles, images
+* Touch Panel touches
+* Battery info
+* Vibrator on/off
+
+== Command Structure Table
+
+Each command (or event) starts with a identification byte, which just tells the processor what event or command was sent.
+
+This table will show the byte order and description of variables referenced.
+
+[cols="1,1,1,1"]
+|===
+|Size
+|Name
+|Byte Sequence
+|Variable Description(s)
+
+|5
+|Set Text Cursor
+|0x01, x >> 8, x & 255, y >> 8, y & 255
+a|x: Text Cursor X position (pixels)
+
+y: Text Cursor Y position (pixels)
+
+|2-257 bytes (inclusive)
+|Write Text
+|0x02, n, [all string bytes]
+|n: the number of bytes in your string
+
+|7
+|Draw Pixel
+|0x03, x >> 8, x & 255, y >> 8, y & 255, c >> 8, c & 255
+a|x: Pixel X position (pixels)
+
+y: Pixel Y position (pixels)
+
+c: Pixel color (16-bit 565 format)
+
+|11
+|Fill Rectangle
+|0x04, x1 >> 8, x1 & 255, y1 >> 8, y1 & 255, x2 >> 8, x2 & 255, y2 >> 8, y2 & 255, c >> 8, c & 255
+a|x1: Rectangle X1 (pixels)
+
+y1: Rectangle Y1 (pixels)
+
+x2: Rectangle X2 (pixels)
+
+y2: Rectangle Y2 (pixels)
+
+c: Rectangle color (16-bit 565 format)
+
+|11
+|Draw Rectangle
+|0x05, x1 >> 8, x1 & 255, y1 >> 8, y1 & 255, x2 >> 8, x2 & 255, y2 >> 8, y2 & 255, c >> 8, c & 255
+a|x1: Rectangle X1 (pixels)
+
+y1: Rectangle Y1 (pixels)
+
+x2: Rectangle X2 (pixels)
+
+y2: Rectangle Y2 (pixels)
+
+c: Rectangle color (16-bit 565 format)
+
+|3
+|Set Text Color
+|0x06, c >> 8, c & 255
+|c: Text color (16-bit 565 format)
+
+|2
+|Select Display (only used for multiple displays)
+|0x09, display
+|display: The display ID number to select
+
+|515
+|Write a VRAM Sector
+|0x07, i >> 8, i & 255, [256 16-bit words]
+a|i: the sector ID
+
+Each word has the upper byte sent before the lower byte.
+
+|9
+|Draw Uncompressed Bitmap
+|0x08, i >> 8, i & 255, x >> 8, x & 255, y >> 8, y & 255, w, h
+a|i: Bitmap starting sector
+
+x: Upper-left pixel X-coord for the bitmap
+
+y: Upper-left pixel Y-coord for the bitmap
+
+w: Width (pixels)
+
+h: Height (pixels)
+
+|10
+|Draw Palette Bitmap
+|0x0A, i >> 8, i & 255, x >> 8, x & 255, y >> 8, y & 255, w, h, p
+a|i: Bitmap starting sector
+
+x: Upper-left pixel X-coord for the bitmap
+
+y: Upper-left pixel Y-coord for the bitmap
+
+w: Width (pixels)
+
+h: Height (pixels)
+
+p: Number of colors in the palette (up to 16)
+
+|3
+|Fill Display
+|0x0B, c >> 8, c & 255
+|c: Color (16-bit 565 format)
+
+|2
+|Set Vibrate
+|0x0C, v
+|v: vibrate, 0 for off, 1 for on, all other values are currently RESERVED.
+
+|===
