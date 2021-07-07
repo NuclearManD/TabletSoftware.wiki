@@ -2,19 +2,19 @@
 
 This class provides an API for the peripherald protocol, enabling the creation of GUIs and peripheral control.
 
-=== getDisplay(index=0)
+== interface.getDisplay(index=0)
 
 Returns a TabletDisplay object (see later in this document) for use in drawing on the display.
 
-=== getBatteryVoltage()
+== interface.getBatteryVoltage()
 
 Returns the battery voltage of the tablet
 
-=== setVibrate(vibe)
+== interface.setVibrate(vibe)
 
 if vibe is True then the vibrator will turn on, otherwise it will turn off.
 
-=== getPresses()
+== interface.getPresses()
 
 Checks for new touch panel presses and returns a list of tuples.  Each tuple is a touch in the form of (x, y, z).  Each of x, y, and z is between 0 and 65535.  x and y are screen coordinates, and z is the touch pressure.  In practice, values in the thousands are (currently) impossible for x and y, and values higher than 2000 are not really seen in z.
 
@@ -23,26 +23,27 @@ Checks for new touch panel presses and returns a list of tuples.  Each tuple is 
 Controls a physical screen.
 
 **Each color can either be:**
+
 * A tuple (r, g, b), with each of r, g, and b being 0-255 (inclusive)
 * A 24-bit integer
 
-=== setTextColor(rgb)
+== display.setTextColor(rgb)
 
 Sets the text color.
 
-=== drawPixel(x, y, rgb)
+== display.drawPixel(x, y, rgb)
 
 Put an rgb colored pixel at (x, y)
 
-=== fillRect(x1, y1, width, height, rgb)
+== display.fillRect(x1, y1, width, height, rgb)
 
 Make a rectangle starting at x1, y1 (upper-left corner), filled
 
-=== drawRect(x1, y1, width, height, rgb)
+== display.drawRect(x1, y1, width, height, rgb)
 
 Make the outline of a rectangle starting at x1, y1 (upper-left corner)
 
-=== writeText(text)
+== display.writeText(text)
 
 Draw text at the cursor.  Advances the cursor.
 
@@ -50,10 +51,10 @@ Draw text at the cursor.  Advances the cursor.
 * Carriage Return is ignored
 * Uses ASCII code 0x08 as backspace, which erases the previous character
 
-=== setCursor(x, y)
+== display.setCursor(x, y)
 
 Set the text cursor to (x, y).  Units in pixels, not cols/lines
 
 
-The other functions are not complete yet.
+**The other functions are not complete yet.**
 
